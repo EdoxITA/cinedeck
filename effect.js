@@ -3,7 +3,7 @@
  */
 window.CinemaEffect=(function(){
  const W=630,H=880,F=[130,82,480,628],period=6000,fw=F[2],fh=F[3];
- const image=new Image(),titleMask=new Image(),actorHD=new Image(),plateHD=new Image();image.src='./card.png';titleMask.src='./title-mask.png';actorHD.src='./actor-hd.png';plateHD.src='./plate-hd.png';
+ const image=new Image(),titleMask=new Image(),actorHD=new Image(),plateHD=new Image();image.src='./card-digital-hd.png';titleMask.src='./title-mask.png';actorHD.src='./actor-hd.png';plateHD.src='./plate-hd.png';
  const make=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
  const source=make(fw,fh),foreground=make(fw,fh),plate=make(fw,fh),repair=make(fw,fh),glint=make(W,H),effect=make(fw,fh);
  const sourceCtx=source.getContext('2d',{willReadFrequently:true}),fg=foreground.getContext('2d'),bg=plate.getContext('2d'),mc=repair.getContext('2d',{willReadFrequently:true}),gctx=glint.getContext('2d'),ec=effect.getContext('2d');
@@ -16,9 +16,9 @@ window.CinemaEffect=(function(){
  const lamps=[ [239,144,9,.00],[238,107,14,.17],[238,35,25,.45], [139,295,9,.04],[113,299,12,.18],[81,306,17,.32],[35,316,28,.50],[336,296,9,.04],[365,301,13,.18],[398,306,17,.32],[445,319,28,.50],[148,389,12,.11],[129,419,15,.24],[95,462,22,.39],[35,534,34,.55],[330,388,12,.11],[353,419,16,.24],[385,460,23,.39],[443,534,34,.55],[87,169,16,.35],[28,126,33,.52],[351,194,16,.30],[388,171,24,.46],[453,125,34,.58] ];
  function light(c,x,y,r,a){if(a<=.005)return;let g=c.createRadialGradient(x,y,0,x,y,r*2.15);g.addColorStop(0,'rgba(250,246,255,'+a+')');g.addColorStop(.24,'rgba(167,217,255,'+(a*.75)+')');g.addColorStop(.55,'rgba(149,97,253,'+(a*.40)+')');g.addColorStop(1,'rgba(120,74,225,0)');c.fillStyle=g;c.fillRect(x-r*2.2,y-r*2.2,r*4.4,r*4.4);}
  function lampPass(c,p,e,scale,dx,dy){c.save();c.globalCompositeOperation='screen';for(const [x,y,r,d] of lamps){let q=(p-.07-d)/.22, pulse=q>0&&q<1?Math.sin(Math.PI*q)**2:0;let q2=(p-.39-d*.63)/.16,p2=q2>0&&q2<1?Math.sin(Math.PI*q2)**2:0;let a=Math.min(.92,pulse*.8+p2*.44)*e;light(c,x*scale+dx,y*scale+dy,r*scale,a);}c.restore();}
- function lettering(c,p){gctx.clearRect(0,0,W,H);gctx.globalCompositeOperation='source-over';for(const [off,intensity] of [[.13,.96],[.50,.65]]){const q=(p-off)/.35;if(q<=0||q>=1)continue;let x=-100+(W+200)*q;let g=gctx.createLinearGradient(x-72,0,x+72,45);g.addColorStop(0,'rgba(221,199,255,0)');g.addColorStop(.37,'rgba(177,154,255,.25)');g.addColorStop(.5,'rgba(255,244,218,'+intensity+')');g.addColorStop(.57,'rgba(195,237,255,.46)');g.addColorStop(1,'rgba(221,199,255,0)');gctx.fillStyle=g;gctx.fillRect(0,0,W,H);}gctx.globalCompositeOperation='destination-in';gctx.drawImage(titleMask,0,0,W,H);gctx.globalCompositeOperation='source-over';c.drawImage(glint,0,0);}
+ function lettering(c,p){gctx.clearRect(0,0,W,H);gctx.globalCompositeOperation='source-over';for(const [off,intensity] of [[.16,.34]]){const q=(p-off)/.35;if(q<=0||q>=1)continue;let x=-100+(W+200)*q;let g=gctx.createLinearGradient(x-72,0,x+72,45);g.addColorStop(0,'rgba(221,199,255,0)');g.addColorStop(.37,'rgba(177,154,255,.12)');g.addColorStop(.5,'rgba(255,244,218,'+intensity+')');g.addColorStop(.57,'rgba(195,237,255,.18)');g.addColorStop(1,'rgba(221,199,255,0)');gctx.fillStyle=g;gctx.fillRect(0,0,W,H);}gctx.globalCompositeOperation='destination-in';gctx.drawImage(titleMask,0,0,W,H);gctx.globalCompositeOperation='source-over';c.save();c.beginPath();c.rect(130,0,500,78);c.clip();c.drawImage(glint,0,0);c.restore();}
  function frame(ctx,ms,enabled=true){
-  ctx.clearRect(0,0,W,H);if(!enabled||!ready()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;prep();const p=((ms%period)+period)%period/period,e=.18+.82*Math.sin(Math.PI*p)**2;
+  ctx.clearRect(0,0,W,H);if(!image.complete||!image.naturalWidth)return;ctx.drawImage(image,0,0,W,H);if(!enabled||!ready()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;prep();const p=((ms%period)+period)%period/period,e=.18+.82*Math.sin(Math.PI*p)**2;
   ec.clearRect(0,0,fw,fh);
   // Camera pushes through the tunnel on a separate plane from the actor.
   const s=1+.13*e;const bx=(fw-fw*s)*.50,by=(fh-fh*s)*.43;
