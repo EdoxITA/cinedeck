@@ -49,23 +49,32 @@
  AFRAME.registerComponent('cinema-effect',{
   init(){
    const T=AFRAME.THREE, loader=new T.TextureLoader();
-   this.active=false;this.origin=null;this.readyCount=0;this.failed=false;this.last=null;
+   this.active=false;this.origin=null;this.readyCount=0;this.failed=false;this.last=null;this.lastPose=null;this.poseInterval=600;this.aligned=true;this.motionPref=matchMedia('(prefers-reduced-motion: reduce)');
    const renderer=this.el.sceneEl.renderer,anisotropy=Math.min(4,renderer?.capabilities?.getMaxAnisotropy?.()||1);
-   const tex=(url)=>{const t=loader.load(url,()=>{this.readyCount++},undefined,()=>{this.failed=true;console.error('Cinema Deck asset missing: '+url)});t.magFilter=T.LinearFilter;t.minFilter=renderer?.capabilities?.isWebGL2?T.LinearMipmapLinearFilter:T.LinearFilter;t.generateMipmaps=!!renderer?.capabilities?.isWebGL2;t.anisotropy=anisotropy;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;};
+   const tex=(url)=>{const t=loader.load(url,()=>{this.readyCount++},undefined,()=>{this.failed=true;console.error('Cinema Deck asset missing: '+url);this.el.emit?.('cinemaAssetError')});t.magFilter=T.LinearFilter;t.minFilter=renderer?.capabilities?.isWebGL2?T.LinearMipmapLinearFilter:T.LinearFilter;t.generateMipmaps=!!renderer?.capabilities?.isWebGL2;t.anisotropy=anisotropy;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;};
    this.uniforms={plateMap:{value:tex('./plate-hd.png')},actorMap:{value:tex('./actor-hd.png')},lightMap:{value:tex('./lights.png')},titleMap:{value:tex('./title-mask.png')},cardMap:{value:tex('./card-digital-hd.png')},phase:{value:0},motion:{value:1}};
    this.material=new T.ShaderMaterial({vertexShader:vert,fragmentShader:frag,uniforms:this.uniforms,transparent:false,depthWrite:true,side:T.DoubleSide});
-   this.mesh=new T.Mesh(new T.PlaneGeometry(1.05,1.05*88/63),this.material);this.mesh.position.z=.0001;this.mesh.visible=false;
+   this.mesh=new T.Mesh(new T.PlaneGeometry(1.08,1.08*88/63),this.material);this.mesh.position.z=.0001;this.mesh.visible=false;
    this.el.setObject3D('cinema-overlay',this.mesh);
-   this.onFound=()=>{if(this.active)return;this.active=true;};
-   this.onLost=()=>{this.active=false;this.mesh.visible=false;};
+   this.onFound=()=>{if(this.active)return;this.active=true;if(this.readyCount===5&&!this.failed){const system=this.el.sceneEl.systems?.['mindar-image-system'];this.mesh.visible=window.CineDeckCamera?.poseIsAligned(system)!==false;}};
+   this.onUpdate=()=>{const now=performance.now();if(this.lastPose!==null){const dt=Math.max(16,Math.min(1500,now-this.lastPose));this.poseInterval=.60*this.poseInterval+.40*dt;}this.lastPose=now;};
+   this.onLost=()=>{this.active=false;this.lastPose=null;this.poseInterval=600;this.aligned=true;this.mesh.visible=false;};
+   this.el.addEventListener('targetUpdate',this.onUpdate);
    this.el.addEventListener('targetFound',this.onFound);this.el.addEventListener('targetLost',this.onLost);
   },
   tick(t){
    if(!this.active||this.failed||this.readyCount<5)return;
-   this.uniforms.motion.value=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1;
-   this.origin??=t;this.mesh.visible=true;
+   this.uniforms.motion.value=this.motionPref.matches?0:1;
+   this.origin??=t;
    this.uniforms.phase.value=((t-this.origin)%6000)/6000;
+   // Adapt to actual pose cadence. A slow but valid camera must not blink at
+   // every update; fast cameras still drop a stale pose quickly.
+   const staleAfter=Math.max(350,Math.min(2200,this.poseInterval*2.5));
+   const system=this.el.sceneEl.systems?.['mindar-image-system'];
+   const aligned=window.CineDeckCamera?.poseIsAligned(system)!==false;
+   if(aligned!==this.aligned){this.aligned=aligned;this.el.emit?.('cinemaAlignment',{aligned});}
+   this.mesh.visible=aligned&&(this.lastPose===null||performance.now()-this.lastPose<=staleAfter);
   },
-  remove(){this.el.removeEventListener('targetFound',this.onFound);this.el.removeEventListener('targetLost',this.onLost);this.el.removeObject3D('cinema-overlay');this.mesh.geometry.dispose();this.material.dispose();for(const key of ['plateMap','actorMap','lightMap','titleMap','cardMap'])this.uniforms[key].value.dispose();}
+  remove(){this.el.removeEventListener('targetUpdate',this.onUpdate);this.el.removeEventListener('targetFound',this.onFound);this.el.removeEventListener('targetLost',this.onLost);this.el.removeObject3D('cinema-overlay');this.mesh.geometry.dispose();this.material.dispose();for(const key of ['plateMap','actorMap','lightMap','titleMap','cardMap'])this.uniforms[key].value.dispose();}
  });
 })();

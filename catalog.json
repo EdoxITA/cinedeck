@@ -1,0 +1,470 @@
+[
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "A",
+    "kind": "Citazione",
+    "title": "Do. Or do not. There is no try",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "2",
+    "kind": "Film",
+    "title": "FLASH GORDON CONQUERS THE UNIVERSE",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "3",
+    "kind": "Film",
+    "title": "THE WAR OF THE WORLDS",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "4",
+    "kind": "Film",
+    "title": "2001: A SPACE ODYSSEY",
+    "role": "",
+    "ar": true
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "5",
+    "kind": "Film",
+    "title": "STAR WARS",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "6",
+    "kind": "Film",
+    "title": "BLADE RUNNER",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "7",
+    "kind": "Film",
+    "title": "THE MATRIX",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "8",
+    "kind": "Film",
+    "title": "AVATAR",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "9",
+    "kind": "Film",
+    "title": "INTERSTELLAR",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "10",
+    "kind": "Film",
+    "title": "PROJECT HAIL MARY",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "J",
+    "kind": "Figura",
+    "title": "HARRISON FORD",
+    "role": "ACTOR",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "Q",
+    "kind": "Figura",
+    "title": "CARRIE FISHER",
+    "role": "ACTRESS",
+    "ar": false
+  },
+  {
+    "genre": "Fantascienza",
+    "row": "F",
+    "seat": "K",
+    "kind": "Figura",
+    "title": "JAMES CAMERON",
+    "role": "DIRECTOR",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "A",
+    "kind": "Citazione",
+    "title": "The power of Christ compels you!",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "2",
+    "kind": "Film",
+    "title": "THE WOLF MAN",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "3",
+    "kind": "Film",
+    "title": "HORROR OF DRACULA",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "4",
+    "kind": "Film",
+    "title": "NIGHT OF THE LIVING DEAD",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "5",
+    "kind": "Film",
+    "title": "THE EXORCIST",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "6",
+    "kind": "Film",
+    "title": "THE SHINING",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "7",
+    "kind": "Film",
+    "title": "SCREAM",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "8",
+    "kind": "Film",
+    "title": "THE RING",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "9",
+    "kind": "Film",
+    "title": "GET OUT",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "10",
+    "kind": "Film",
+    "title": "SINNERS",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "J",
+    "kind": "Figura",
+    "title": "JACK NICHOLSON",
+    "role": "ACTOR",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "Q",
+    "kind": "Figura",
+    "title": "NEVE CAMPBELL",
+    "role": "ACTRESS",
+    "ar": false
+  },
+  {
+    "genre": "Horror",
+    "row": "H",
+    "seat": "K",
+    "kind": "Figura",
+    "title": "GEORGE ROMERO",
+    "role": "DIRECTOR",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "A",
+    "kind": "Citazione",
+    "title": "A woman's heart is a deep ocean of secrets",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "2",
+    "kind": "Film",
+    "title": "CASABLANCA",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "3",
+    "kind": "Film",
+    "title": "ROMAN HOLIDAY",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "4",
+    "kind": "Film",
+    "title": "BREAKFAST AT TIFFANY’S",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "5",
+    "kind": "Film",
+    "title": "THE WAY WE WERE",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "6",
+    "kind": "Film",
+    "title": "WHEN HARRY MET SALLY…",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "7",
+    "kind": "Film",
+    "title": "TITANIC",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "8",
+    "kind": "Film",
+    "title": "AMÉLIE",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "9",
+    "kind": "Film",
+    "title": "LA LA LAND",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "10",
+    "kind": "Film",
+    "title": "WUTHERING HEIGHTS",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "J",
+    "kind": "Figura",
+    "title": "RYAN GOSLING",
+    "role": "ACTOR",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "Q",
+    "kind": "Figura",
+    "title": "AUDREY HEPBURN",
+    "role": "ACTRESS",
+    "ar": false
+  },
+  {
+    "genre": "Romantico",
+    "row": "R",
+    "seat": "K",
+    "kind": "Figura",
+    "title": "ROB REINER",
+    "role": "DIRECTOR",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "A",
+    "kind": "Citazione",
+    "title": "Bond. James Bond.",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "2",
+    "kind": "Film",
+    "title": "SAHARA",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "3",
+    "kind": "Film",
+    "title": "THE SEARCHERS",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "4",
+    "kind": "Film",
+    "title": "DR. NO",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "5",
+    "kind": "Film",
+    "title": "DIRTY HARRY",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "6",
+    "kind": "Film",
+    "title": "FIRST BLOOD",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "7",
+    "kind": "Film",
+    "title": "MISSION: IMPOSSIBLE",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "8",
+    "kind": "Film",
+    "title": "KILL BILL: VOL. 1",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "9",
+    "kind": "Film",
+    "title": "JOHN WICK",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "10",
+    "kind": "Film",
+    "title": "TENET",
+    "role": "",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "J",
+    "kind": "Figura",
+    "title": "SYLVESTER STALLONE",
+    "role": "ACTOR",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "Q",
+    "kind": "Figura",
+    "title": "UMA THURMAN",
+    "role": "ACTRESS",
+    "ar": false
+  },
+  {
+    "genre": "Azione",
+    "row": "A",
+    "seat": "K",
+    "kind": "Figura",
+    "title": "QUENTIN TARANTINO",
+    "role": "DIRECTOR",
+    "ar": false
+  }
+]

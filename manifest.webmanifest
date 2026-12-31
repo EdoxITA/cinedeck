@@ -1,13 +1,13 @@
 {
-  "name": "CineDeck AR",
+  "name": "CineDeck",
   "short_name": "CineDeck",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#211332",
-  "background_color": "#181021",
+  "theme_color": "#4e2480",
+  "background_color": "#f4ece1",
   "icons": [
     {
       "src": "./icon-192-v2.png",
@@ -21,5 +21,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "description": "Il cinema da guardare, toccare e giocare."
 }

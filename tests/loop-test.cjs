@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+let component;let wallTime=0;const events={};const node={sceneEl:{renderer:{capabilities:{isWebGL2:true,getMaxAnisotropy:()=>4}}},setObject3D(){},addEventListener(n,f){events[n]=f}};
+const cls={TextureLoader:function(){this.load=(url,callback)=>{callback();return {}};},ShaderMaterial:function(opts){this.transparent=opts.transparent;this.depthWrite=opts.depthWrite;},PlaneGeometry:function(w,h){this.width=w;this.height=h;},Mesh:function(geometry,material){this.position={};this.geometry=geometry;this.material=material}};
+vm.runInNewContext(fs.readFileSync('ar-component.js','utf8'),{window:{},AFRAME:{THREE:cls,registerComponent(n,c){component=c}},matchMedia:()=>({matches:false}),performance:{now:()=>wallTime},console});
+const c={...component,el:node};c.init();assert.equal(c.readyCount,5);assert.equal(c.material.transparent,false);assert.equal(c.material.depthWrite,true);assert.equal(c.mesh.geometry.width,1.08);assert.equal(c.mesh.geometry.height,1.08*88/63);
+events.targetFound();for(let t=0;t<=18000;t+=40)c.tick(t);
+assert.equal(c.origin,0);assert.equal(c.uniforms.phase.value,0);assert.equal(c.mesh.visible,true);
+events.targetFound();c.tick(18040);assert.ok(Math.abs(c.uniforms.phase.value-40/6000)<.00001);
+events.targetLost();c.tick(19000);assert.equal(c.mesh.visible,false);events.targetFound();c.tick(19040);assert.ok(Math.abs(c.uniforms.phase.value-1040/6000)<.00001);assert.equal(c.mesh.visible,true);
+wallTime=1000;events.targetUpdate();wallTime=2000;events.targetUpdate();c.tick(20000);assert.equal(c.mesh.visible,true);wallTime=2850;c.tick(20850);assert.equal(c.mesh.visible,true);wallTime=5000;c.tick(23000);assert.equal(c.mesh.visible,false);events.targetUpdate();c.tick(23040);assert.equal(c.mesh.visible,true);
+console.log('PASS: slow pose cadence without blinking; stale pose expiry; 3 continuous GPU cycles; duplicate recognition does not restart; tracking loss/reacquisition resumes phase.');

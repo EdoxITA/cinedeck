@@ -19,3 +19,24 @@ footer{position:fixed;z-index:10;left:14px;right:14px;bottom:max(15px,env(safe-a
 #panel[data-mode="preparing"]{padding:12px}
 #panel[data-mode="scanning"],#panel[data-mode="tracked"]{padding:12px}
 #panel[data-mode="scanning"] #stop,#panel[data-mode="tracked"] #stop{min-height:40px;margin-top:8px}
+/* Shared visual language with the printed ticket; camera controls recede during AR. */
+:root{--paper:#f4ece1;--bg:#181021;--violet:#d9bee9}
+header{top:max(env(safe-area-inset-top),17px);left:14px;right:14px}
+.brand{font-family:var(--display);font-weight:400;font-size:23px;line-height:1;letter-spacing:.045em;background:var(--paper);color:#4e2480;border:1px solid #d5c4d2;padding:7px 12px;border-radius:8px;pointer-events:auto}
+.brand img{width:33px;height:33px;border-radius:7px}
+header .ghost{border-radius:8px;background:#35204fe8;color:var(--paper);border-color:#a98fc4}
+.intro h1{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:0;font-size:clamp(49px,12vw,76px)}
+.badge{color:#e1c4ef}
+footer{background:var(--paper);color:#4e2480;border:1px solid #d4bfd8;border-radius:12px;padding:13px 15px}
+footer .fine,#install p{color:#665471}
+#start{background:#4e2480;color:var(--paper);border-color:#4e2480}
+#stop{background:transparent;color:#4e2480;border:1px solid #9a7cb0;border-radius:8px}
+#install{border-color:#caaedb}
+#panel[data-mode="scanning"],#panel[data-mode="tracked"]{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px 12px;max-width:380px}
+#panel[data-mode="scanning"] #stop,#panel[data-mode="tracked"] #stop{width:auto;margin:0;padding:7px 12px;min-height:44px}
+#panel[data-mode="scanning"] #hint,#panel[data-mode="tracked"] #hint{display:none}
+#panel[data-mode="tracked"] .statusline p{font-size:13px;letter-spacing:.07em;color:#4e2480}
+#panel[data-mode="scanning"] .statusline p{font-size:14px;color:#4e2480}
+#panel[data-mode="tracked"] .dot{background:#5ca56e;box-shadow:none}
+.fallback{color:#4e2480}
+#guide{background:#f4ece1;color:#4e2480}#guide p,#guide li{color:#51405d}#guide a{color:#4e2480}#guide h2{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1}#guideClose{background:#4e2480;color:#f4ece1}
