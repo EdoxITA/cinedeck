@@ -6,3 +6,16 @@ footer{position:fixed;z-index:10;left:14px;right:14px;bottom:max(15px,env(safe-a
 @media(min-height:850px){.intro{top:29%}}
 
 .fallback{display:block;color:#dccbff;font-weight:720;text-align:center;padding:11px 0 0;text-underline-offset:4px}
+
+/* iOS: explicit viewport and layers, never show an intrinsic-size camera thumbnail.
+   MindAR sets calibrated video size and offset after startup. */
+#sceneWrap{position:fixed;inset:0;width:100%;height:100%;isolation:isolate;overflow:hidden;background:var(--bg)}
+#sceneWrap a-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;background:transparent!important}
+#sceneWrap a-scene canvas{background:transparent!important}
+#sceneWrap video.cine-camera{position:absolute!important;z-index:0!important;display:block;max-width:none;max-height:none;object-fit:cover;pointer-events:none}
+#sceneWrap video.cine-pending{inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
+#panel[data-mode="preparing"] #start{display:none}
+#panel[data-mode="starting"] #install,#panel[data-mode="preparing"] #install,#panel[data-mode="scanning"] #install,#panel[data-mode="tracked"] #install{display:none!important}
+#panel[data-mode="preparing"]{padding:12px}
+#panel[data-mode="scanning"],#panel[data-mode="tracked"]{padding:12px}
+#panel[data-mode="scanning"] #stop,#panel[data-mode="tracked"] #stop{min-height:40px;margin-top:8px}
